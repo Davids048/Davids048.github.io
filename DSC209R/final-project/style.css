@@ -38,3 +38,5 @@ select { font: inherit; padding: 4px; max-width: 260px; }
 #tooltip { position: fixed; pointer-events: none; background: rgba(20, 20, 20, 0.9); color: #fff; padding: 6px 9px; border-radius: 5px; font-size: 0.8rem; line-height: 1.35; z-index: 10; }
 #guess-chart svg { cursor: crosshair; touch-action: none; }
 footer { margin-top: 3em; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--grid); }
+.annot { font-size: 12px; fill: #444; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+.annot-line { stroke: #444; stroke-width: 1.2; stroke-dasharray: 4 3; }

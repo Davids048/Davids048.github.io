@@ -1,4 +1,4 @@
-// Prototype charts for "Warmer World, More Disasters?" (DSC 209R Final Project).
+// Charts for "Warmer World, More Disasters?" (DSC 209R Final Project).
 // One JSON file feeds six views: a draw-your-guess hook, world warming bars, disasters stacked by type,
 // reporting coverage, a year-brushed temperature–disaster scatter, and a country ranking linked to a country chart.
 import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm';
@@ -37,6 +37,11 @@ function axes(g, x, y, w, h, xFormat = d3.format('d')) {
   return g.append('g').attr('class', 'axis').call(d3.axisLeft(y).ticks(5));
 }
 
+/** Add a small annotation label at (x, y) in a chart group. */
+function note(g, x, y, text, anchor = 'start') {
+  return g.append('text').attr('class', 'annot').attr('x', x).attr('y', y).attr('text-anchor', anchor).text(text);
+}
+
 function yLabel(g, h, text) {
   g.append('text').attr('class', 'axis').attr('transform', 'rotate(-90)')
     .attr('x', -h / 2).attr('y', -38).attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', '#666')
@@ -55,6 +60,7 @@ function guessChart() {
   const guessPath = g.append('path').attr('fill', 'none').attr('stroke', '#888').attr('stroke-width', 2.5)
     .attr('stroke-dasharray', '6 4');
   const actualPath = g.append('path').attr('fill', 'none').attr('stroke', WARM).attr('stroke-width', 2.5);
+  const annot = g.append('g');
   const hint = g.append('text').attr('x', w / 2).attr('y', h / 2).attr('text-anchor', 'middle')
     .attr('fill', '#999').text('Drag from left to right to draw your guess');
   const overlay = g.append('rect').attr('width', w).attr('height', h).attr('fill', 'transparent');
@@ -86,6 +92,19 @@ function guessChart() {
     const len = actualPath.node().getTotalLength();
     actualPath.attr('stroke-dasharray', `${len} ${len}`).attr('stroke-dashoffset', len)
       .transition().duration(1500).attr('stroke-dashoffset', 0);
+    // Annotate the peak, the flat stretch after it, and both 2022 end values.
+    const peak = d3.maxIndex(totals);
+    annot.selectAll('*').remove();
+    annot.transition().delay(1500).on('start', () => {
+      annot.append('circle').attr('cx', x(years[peak])).attr('cy', y(totals[peak])).attr('r', 4).attr('fill', WARM);
+      note(annot, x(years[peak]), y(totals[peak]) - 10, `Peak: ${totals[peak]} in ${years[peak]}, then flat`, 'middle');
+      // Put the two end labels on opposite sides so they clear both lines.
+      const tail = totals.slice(-8);
+      const above = guess.at(-1) >= totals.at(-1);
+      note(annot, w - 2, above ? y(d3.min(tail)) + 18 : y(d3.max(tail)) - 8, `Record 2022: ${totals.at(-1)}`, 'end')
+        .attr('fill', WARM);
+      note(annot, w - 2, y(guess.at(-1)) + (above ? -8 : 18), `Your guess: ${Math.round(guess.at(-1))}`, 'end');
+    });
     const err = d3.mean(totals, (v, i) => Math.abs(v - guess[i]));
     d3.select('#guess-result').text(`You guessed ${Math.round(guess.at(-1))} for 2022; the record shows `
       + `${totals.at(-1)}. Your guess was off by ${Math.round(err)} disasters per year on average.`);
@@ -96,6 +115,7 @@ function guessChart() {
     revealed = false;
     guessPath.attr('d', null);
     actualPath.interrupt().attr('d', null);
+    annot.interrupt().selectAll('*').remove();
     d3.select('#reveal').property('disabled', true);
     d3.select('#guess-result').text('');
   });
@@ -116,6 +136,9 @@ function tempChart() {
     .attr('fill', (_, i) => (world.temp[i] >= 0 ? WARM : COOL))
     .on('mousemove', (e, yr) => showTip(e, `<b>${yr}</b><br>${world.temp[yr - years[0]].toFixed(2)} °C vs. 1951–1980`))
     .on('mouseleave', hideTip);
+  const hot = d3.maxIndex(world.temp);
+  note(g, x(years[hot]) + x.bandwidth() / 2, y(world.temp[hot]) - 6,
+    `Warmest: ${years[hot]}, +${world.temp[hot].toFixed(2)} °C`, 'end');
 }
 
 // ---- 3. Stacked area of disasters by type; legend items toggle types, hover shows one year.
@@ -127,6 +150,9 @@ function typeChart() {
   const yAxis = axes(g, x, y, w, h);
   yLabel(g, h, 'Disasters per year');
   const layer = g.append('g');
+  // Mark the year when the rise in recorded disasters stops.
+  g.append('line').attr('class', 'annot-line').attr('x1', x(2000)).attr('x2', x(2000)).attr('y1', 0).attr('y2', h);
+  note(g, x(2000) + 6, 12, 'About 2000: the rise stops, warming does not');
   const rule = g.append('line').attr('y1', 0).attr('y2', h).attr('stroke', '#333').attr('opacity', 0);
   const rows = years.map((yr, i) => Object.fromEntries([['year', yr], ...types.map((t) => [t, world.counts[t][i]])]));
   const area = d3.area().x((d) => x(d.data.year)).y0((d) => y(d[0])).y1((d) => y(d[1]));
@@ -174,6 +200,21 @@ function reportingChart() {
   const label = g.append('text').attr('x', 4).attr('y', -4).attr('font-size', 12).attr('fill', '#444');
   const path = g.append('path').attr('fill', 'none').attr('stroke', WARM).attr('stroke-width', 2.5);
   const dots = g.append('g');
+  const avg = g.append('g');
+  const decades = [[1980, 1989], [2000, 2009]];
+
+  /** Draw dashed 1980s and 2000s average lines and the ratio between them for the current series. */
+  function drawAverages(values) {
+    const means = decades.map(([a, b]) => d3.mean(values.slice(a - years[0], b - years[0] + 1)));
+    const fmt = d3.format(means[0] < 10 ? '.2f' : '.0f');
+    avg.selectAll('*').remove();
+    decades.forEach(([a, b], k) => {
+      avg.append('line').attr('class', 'annot-line').attr('x1', x(a)).attr('x2', x(b))
+        .attr('y1', y(means[k])).attr('y2', y(means[k]));
+      note(avg, x((a + b) / 2), y(means[k]) - 8, `${a}s average: ${fmt(means[k])}`
+        + (k ? ` (${(means[1] / means[0]).toFixed(1)}× the 1980s)` : ''), 'middle');
+    });
+  }
 
   function update(key) {
     const { values, label: text } = series[key];
@@ -185,6 +226,7 @@ function reportingChart() {
       .on('mousemove', (e, d) => showTip(e, `<b>${years[d.i]}</b>: ${d3.format('.3~f')(d.v)}`))
       .on('mouseleave', hideTip)
       .transition().duration(600).attr('cx', (d) => x(years[d.i])).attr('cy', (d) => y(d.v));
+    drawAverages(values);
   }
   d3.selectAll('input[name=rep]').on('change', (e) => update(e.target.value));
   update('total');
@@ -201,6 +243,7 @@ function scatterChart() {
   g.append('text').attr('x', w / 2).attr('y', h + 36).attr('text-anchor', 'middle').attr('font-size', 11)
     .attr('fill', '#666').text('World temperature change vs. 1951–1980');
   const fit = g.append('line').attr('stroke', WARM).attr('stroke-width', 2);
+  const fitLabel = note(g, 0, 0, '').attr('fill', WARM).attr('font-weight', 600);
   const dots = g.selectAll('circle').data(pts).join('circle')
     .attr('cx', (d) => x(d.t)).attr('cy', (d) => y(d.n)).attr('r', 5)
     .on('mousemove', (e, d) => showTip(e, `<b>${d.yr}</b><br>${d.t.toFixed(2)} °C<br>${d.n} disasters`))
@@ -214,6 +257,8 @@ function scatterChart() {
   strip.g.selectAll('rect.tick').data(pts).join('rect').attr('class', 'tick')
     .attr('x', (d) => bx(d.yr) - 3).attr('width', 6).attr('y', (d) => strip.h - (d.n / 400) * strip.h)
     .attr('height', (d) => (d.n / 400) * strip.h).attr('fill', '#bbb');
+  strip.g.append('line').attr('class', 'annot-line').attr('x1', bx(1999.5)).attr('x2', bx(1999.5))
+    .attr('y1', 0).attr('y2', strip.h);
 
   function update(range) {
     const [a, b] = range ?? [years[0], years.at(-1)];
@@ -222,6 +267,7 @@ function scatterChart() {
       .attr('opacity', (d) => (d.yr >= a && d.yr <= b ? 0.9 : 0.6));
     if (sel.length < 3) {
       fit.attr('opacity', 0);
+      fitLabel.text('');
       d3.select('#scatter-stat').text(`${a}–${b}: select at least 3 years to compute a correlation.`);
       return;
     }
@@ -235,6 +281,7 @@ function scatterChart() {
     const [t0, t1] = d3.extent(sel, (d) => d.t);
     fit.attr('opacity', 1).attr('x1', x(t0)).attr('x2', x(t1))
       .attr('y1', y(mn + slope * (t0 - mt))).attr('y2', y(mn + slope * (t1 - mt)));
+    fitLabel.attr('x', x(t0)).attr('y', y(mn + slope * (t0 - mt)) - 10).text(`${a}–${b}: r = ${r.toFixed(2)}`);
     d3.select('#scatter-stat').text(`${a}–${b} (${sel.length} years): r = ${r.toFixed(2)}; `
       + `about ${Math.round(slope / 10)} more disasters per year for each extra 0.1 °C.`);
   }
