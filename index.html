@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Junda Su's Home Page</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=2">
 </head>
 
 <body style="font-family: Helvetica">
@@ -93,21 +93,22 @@
             <li data-year="2026">
                 <b>[2026/04]</b> <i>d3LLM</i> accepted to <b>ICML 2026</b>.
             </li>
-            <li data-year="2025" class="news-older">
+            <li data-year="2025" hidden>
                 <b>[2025/09]</b> Started my PhD in Data Science at UC San Diego.
             </li>
-            <li data-year="2025" class="news-older">
+            <li data-year="2025" hidden>
                 <b>[2025/05]</b> <i>Sketch to Adapt</i> accepted to <b>ICML 2025</b>.
             </li>
-            <li data-year="2025" class="news-older">
+            <li data-year="2025" hidden>
                 <b>[2025/05]</b> Graduated from Rice University.
             </li>
         </ul>
-        <button id="news-load-all" type="button">Load All</button>
+        <p id="news-load-all-wrap" style="margin: 4px 0 0 40px;"><a id="news-load-all" href="#">[Load All]</a></p>
         <script>
-            // Binary year cutoff: show only the latest year initially, reveal all items on "Load All".
+            // Binary year cutoff: show only the latest year initially, reveal all items on "[Load All]".
             (function () {
-                var btn = document.getElementById("news-load-all");
+                var wrap = document.getElementById("news-load-all-wrap");
+                var link = document.getElementById("news-load-all");
                 var items = document.querySelectorAll("#list-news li[data-year]");
                 var years = Array.prototype.map.call(items, function (el) {
                     return parseInt(el.getAttribute("data-year"), 10);
@@ -116,18 +117,19 @@
                 var hasOlder = false;
                 items.forEach(function (el) {
                     var isOlder = parseInt(el.getAttribute("data-year"), 10) < cutoffYear;
-                    el.classList.toggle("news-older", isOlder);
+                    el.hidden = isOlder;
                     if (isOlder) hasOlder = true;
                 });
                 if (!hasOlder) {
-                    btn.hidden = true;
+                    wrap.hidden = true;
                     return;
                 }
-                btn.addEventListener("click", function () {
+                link.addEventListener("click", function (e) {
+                    e.preventDefault();
                     items.forEach(function (el) {
-                        el.classList.remove("news-older");
+                        el.hidden = false;
                     });
-                    btn.hidden = true;
+                    wrap.hidden = true;
                 });
             })();
         </script>
