@@ -20,15 +20,16 @@
     <section id="sec-intro">
         <table style="width:100%;">
             <td style="width:63%;vertical-align:top;">
-                <p style="width:85%;margin:0;">
-                    I am a second-year PhD student at the UCSD
+                <p style="width:80%;margin:0;">
+                    I am a first year PhD student at UCSD 
                     <a href="https://datascience.ucsd.edu/">Data Science Department</a>,
-                    fortunately advised by Prof.
+                    fortunately advised by Prof. 
                     <a href="https://cseweb.ucsd.edu/~haozhang/">Hao Zhang</a>.
-                    Previously, I graduated from Rice University with a B.S. in Computer Science, and interned at the Institute of Foundation Models (IFM), MBZUAI.
+                    I recently graduated from Rice University.
                     <br><br>
-                    My research interests lie at the intersection of ML systems, efficient inference/post-training, and formal verification.
-                    I work on accelerating LLMs, video generation models, and world models (e.g., <a href="https://github.com/hao-ai-lab/FastVideo">FastVideo</a> and <a href="https://github.com/fastvideo-project/dreamverse-harness">DreamVerse Harness</a>), as well as agentic formal verification for ML infrastructure (<a href="https://github.com/hao-ai-lab/vstack">vstack</a>).
+                    My research interests lie at the intersection of efficient ML and hardware-aware systems. 
+                    I am interested in developing efficient LLM algorithms, 
+                    as well as hardware-aware systems that accelerate these emerging architectures.
                 </p>
                 <p>
                     <b>Email</b>: [first_name][last_name] at ucsd.edu
@@ -67,8 +68,6 @@
         |
         <a href="#OpenSource">Open Source</a>
         |
-        <a href="#Experience">Experience</a>
-        |
         <a href="#Teaching">Teaching</a>
     </section>
     <section id="sec-news">
@@ -77,19 +76,31 @@
         </h2>
         <ul>
             <li>
-                <b>[2026/11]</b> Released <a href="https://arxiv.org/abs/2611.38268">PAN 2</a> (<a href="https://ifm.ai/blog/pan2/">blog</a>, <a href="https://github.com/ifm-ai/PAN2">code</a>), <a href="https://github.com/fastvideo-project/dreamverse-harness">DreamVerse Harness</a> (<a href="https://haoailab.com/blogs/dreamverse-harness/">blog</a>), and <a href="https://github.com/hao-ai-lab/vstack">vstack</a>.
+                <b>[2026/11]</b> Released <a href="https://arxiv.org/abs/2611.38268">PAN 2</a> (<a href="https://ifm.ai/blog/pan2/">blog</a>, <a href="https://github.com/ifm-ai/PAN2">code</a>).
             </li>
             <li>
-                <b>[2026]</b> <i>Counterfactual Distillation</i> accepted to <b>NeurIPS 2026</b>, and <i>d3LLM</i> accepted to <b>ICML 2026</b>.
+                <b>[2026/11]</b> Launched <a href="https://github.com/fastvideo-project/dreamverse-harness">DreamVerse Harness</a> (<a href="https://haoailab.com/blogs/dreamverse-harness/">blog</a>).
+            </li>
+            <li>
+                <b>[2026/11]</b> Released <a href="https://github.com/hao-ai-lab/vstack">vstack</a>, an open-source formal verification stack for coding agents.
+            </li>
+            <li>
+                <b>[2026/09]</b> <i>Counterfactual Distillation</i> accepted to <b>NeurIPS 2026</b>.
             </li>
             <li>
                 <b>[2026]</b> Joined the Institute of Foundation Models (IFM), MBZUAI as a Research Intern in Sunnyvale, CA.
             </li>
             <li>
+                <b>[2026/04]</b> <i>d3LLM</i> accepted to <b>ICML 2026</b>.
+            </li>
+            <li>
                 <b>[2025/09]</b> Started my PhD in Data Science at UC San Diego.
             </li>
             <li>
-                <b>[2025/05]</b> Graduated from Rice University; <i>Sketch to Adapt</i> accepted to <b>ICML 2025</b>.
+                <b>[2025/05]</b> <i>Sketch to Adapt</i> accepted to <b>ICML 2025</b>.
+            </li>
+            <li>
+                <b>[2025/05]</b> Graduated from Rice University.
             </li>
         </ul>
     </section>
@@ -167,21 +178,6 @@
                 <b>FastVideo: Unified Inference &amp; Post-Training for Video Generation</b> &mdash; Core Contributor (Jan 2026 &ndash; Present) |
                 <a href="https://github.com/hao-ai-lab/FastVideo">[code]</a><br>
                 Added model support (LTX-2, LingBot-World-v2, LingBot-Video, MiniMax H3) and post-training pipelines (SFT, DiffusionNFT RL); accelerated MiniMax H3 VAE decoding by 2.29x on NVIDIA GB200 (18.8% lower end-to-end latency) with CUDA Graphs, FlashAttention-4, and MXFP8/NVFP4 quantization; contributed to 4-step DMD2 + VSA distillation for FastH3 v1.
-            </li>
-        </ul>
-    </section>
-    <section id="sec-experience">
-        <h2>
-            <a style="color: inherit; text-decoration: none; cursor: default;" name="Experience">Experience</a>
-        </h2>
-        <ul id="list-experience">
-            <li class="li-entry">
-                <b>Institute of Foundation Models (IFM), MBZUAI</b> &mdash; Research Intern (Sunnyvale, CA, 2026)<br>
-                Accelerated 29B PAN 2 video world model inference on NVIDIA B300 GPUs with FP8/MXFP8 FFN GEMMs via torch.compile (up to 15.4% lower end-to-end latency, 36.6% lower FFN time); scaled and optimized the three-stage vLLM video captioning pipeline across 1,000+ GPUs for 500M+ clips (6.4x throughput increase, failure rates reduced from 40% to 0.05%).
-            </li>
-            <li class="li-entry">
-                <b>Tokio Marine HCC</b> &mdash; Technology Advancement Program Intern (Houston, TX, May 2023 &ndash; Aug 2023)<br>
-                Built RESTful quote submission and retrieval APIs backed by AWS API Gateway, MongoDB, and PostgreSQL.
             </li>
         </ul>
     </section>
