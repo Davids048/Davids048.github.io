@@ -10,3 +10,18 @@ body {
     margin: 10px;
 }
 
+.news-older {
+    display: none;
+}
+
+#news-load-all {
+    margin-left: 24px;
+    padding: 3px 10px;
+    font-family: inherit;
+    font-size: 0.9em;
+    background: none;
+    border: 1px solid #999;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
