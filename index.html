@@ -105,31 +105,27 @@
         </ul>
         <p id="news-load-all-wrap" style="margin: 4px 0 0 40px;"><a id="news-load-all" href="#">[Load All]</a></p>
         <script>
-            // Binary year cutoff: show only the latest year initially, reveal all items on "[Load All]".
+            // Binary year cutoff toggle: show latest year initially; toggle between [Load All] and [Load Less].
             (function () {
-                var wrap = document.getElementById("news-load-all-wrap");
                 var link = document.getElementById("news-load-all");
                 var items = document.querySelectorAll("#list-news li[data-year]");
                 var years = Array.prototype.map.call(items, function (el) {
                     return parseInt(el.getAttribute("data-year"), 10);
                 });
-                var cutoffYear = Math.max.apply(null, years);
-                var hasOlder = false;
-                items.forEach(function (el) {
-                    var isOlder = parseInt(el.getAttribute("data-year"), 10) < cutoffYear;
-                    el.hidden = isOlder;
-                    if (isOlder) hasOlder = true;
-                });
-                if (!hasOlder) {
-                    wrap.hidden = true;
-                    return;
+                var cutoffYear = years.length ? Math.max.apply(null, years) : new Date().getFullYear();
+                var expanded = false;
+                function render() {
+                    items.forEach(function (el) {
+                        var isOlder = parseInt(el.getAttribute("data-year"), 10) < cutoffYear;
+                        el.hidden = !expanded && isOlder;
+                    });
+                    link.textContent = expanded ? "[Load Less]" : "[Load All]";
                 }
+                render();
                 link.addEventListener("click", function (e) {
                     e.preventDefault();
-                    items.forEach(function (el) {
-                        el.hidden = false;
-                    });
-                    wrap.hidden = true;
+                    expanded = !expanded;
+                    render();
                 });
             })();
         </script>
