@@ -10,3 +10,15 @@ body {
     margin: 10px;
 }
 
+.os-entry {
+    margin: 14px 0;
+}
+
+.os-entry ul {
+    margin: 6px 0 0 0;
+}
+
+.os-entry li {
+    margin: 4px 0;
+}
+
