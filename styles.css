@@ -4,7 +4,9 @@ body {
     line-height:1.3
 }
 
-.li-publication {
-    margin: 10px
+.li-publication,
+.li-entry,
+.li-teaching {
+    margin: 10px;
 }
 

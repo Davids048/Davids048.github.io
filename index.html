@@ -1,6 +1,7 @@
 <!DOCTYPE HTML>
 <html lang="en">
 <head>
+    <meta charset="UTF-8">
     <title>Junda Su's Home Page</title>
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -15,23 +16,22 @@
                 <iframe src="https://free.timeanddate.com/clock/i9y3uijj/n3926/ahr/pd2/tt0/tw1/tm1/ta1/tb4" frameborder="0" width="140" height="40"></iframe>
             </td>
         </table>
-    </section >
+    </section>
     <section id="sec-intro">
         <table style="width:100%;">
             <td style="width:63%;vertical-align:top;">
-                <p style="width:80%;margin:0;">
-                    I am a first year PhD student at UCSD 
+                <p style="width:85%;margin:0;">
+                    I am a second-year PhD student at the UCSD
                     <a href="https://datascience.ucsd.edu/">Data Science Department</a>,
-                    fortunately advised by Prof. 
+                    fortunately advised by Prof.
                     <a href="https://cseweb.ucsd.edu/~haozhang/">Hao Zhang</a>.
-                    I recently graduated from Rice University.
+                    Previously, I graduated from Rice University with a B.S. in Computer Science, and interned at the Institute of Foundation Models (IFM), MBZUAI.
                     <br><br>
-                    My research interests lie at the intersection of efficient ML and hardware-aware systems. 
-                    I am interested in developing efficient LLM algorithms, 
-                    as well as hardware-aware systems that accelerate these emerging architectures.
+                    My research interests lie at the intersection of ML systems, efficient inference/post-training, and formal verification.
+                    I work on accelerating LLMs, video generation models, and world models (e.g., <a href="https://github.com/hao-ai-lab/FastVideo">FastVideo</a> and <a href="https://github.com/fastvideo-project/dreamverse-harness">DreamVerse Harness</a>), as well as agentic formal verification for ML infrastructure (<a href="https://github.com/hao-ai-lab/vstack">vstack</a>).
                 </p>
                 <p>
-                    <b>Email</b>: [first_name][last_name] at ucsd.edu 
+                    <b>Email</b>: [first_name][last_name] at ucsd.edu
                 </p>
                 <p>
                     Also known as: David | Chinese Name: 苏俊达
@@ -52,21 +52,24 @@
             </td>
             <td style="width:20%;text-align:right">
             <img style="width:100%;max-width:100%" src="./images/portrait.jpg" alt="My portrait.">
-            <p style="font-size:0.7em;margin-top:1px;margin-bottom:0;"> 
-                Photo Credit: 
+            <p style="font-size:0.7em;margin-top:1px;margin-bottom:0;">
+                Photo Credit:
                 <a href="https://www.linkedin.com/in/allensunhaiming/">Haiming Sun</a>
             </p>
             </td>
         </table>
+    </section>
     <hr>
     <section id="sec-guide" style="text-align:center;">
         <a href="#News">News</a>
         |
         <a href="#Publications">Publications</a>
         |
-        <a href="#Teaching">Teaching</a>
+        <a href="#OpenSource">Open Source</a>
         |
-        <a href="#Posts">Posts</a>
+        <a href="#Experience">Experience</a>
+        |
+        <a href="#Teaching">Teaching</a>
     </section>
     <section id="sec-news">
         <h2>
@@ -74,7 +77,19 @@
         </h2>
         <ul>
             <li>
-                <b>[2025/05]</b> Graudated from Rice University.
+                <b>[2026/11]</b> Released <a href="https://arxiv.org/abs/2611.38268">PAN 2</a> (<a href="https://ifm.ai/blog/pan2/">blog</a>, <a href="https://github.com/ifm-ai/PAN2">code</a>), <a href="https://github.com/fastvideo-project/dreamverse-harness">DreamVerse Harness</a> (<a href="https://haoailab.com/blogs/dreamverse-harness/">blog</a>), and <a href="https://github.com/hao-ai-lab/vstack">vstack</a>.
+            </li>
+            <li>
+                <b>[2026]</b> <i>Counterfactual Distillation</i> accepted to <b>NeurIPS 2026</b>, and <i>d3LLM</i> accepted to <b>ICML 2026</b>.
+            </li>
+            <li>
+                <b>[2026]</b> Joined the Institute of Foundation Models (IFM), MBZUAI as a Research Intern in Sunnyvale, CA.
+            </li>
+            <li>
+                <b>[2025/09]</b> Started my PhD in Data Science at UC San Diego.
+            </li>
+            <li>
+                <b>[2025/05]</b> Graduated from Rice University; <i>Sketch to Adapt</i> accepted to <b>ICML 2025</b>.
             </li>
         </ul>
     </section>
@@ -87,25 +102,86 @@
         </p>
         <ul id="list-publications">
             <li class="li-publication">
-                <a href="https://arxiv.org/abs/2410.06364">Sketch to Adapt: Fine-Tunable Sketches for Efficient LLM Adaptation</a><br>
-                Tianyi Zhang*, <b>Junda Su*</b>, Aditya Desai, Oscar Wu, Zhaozhuo Xu, Anshumali Shrivastava <br>
-                <b>ICML 2025</b> <br>
+                <a href="https://arxiv.org/abs/2611.38268">PAN 2: Joint Conceptual and Perceptual Modeling Enables World Simulation and Simulative Reasoning</a><br>
+                PAN Team<br>
+                <b>Preprint, 2026</b> |
+                <a href="https://arxiv.org/abs/2611.38268">[paper]</a>
+                <a href="https://github.com/ifm-ai/PAN2">[code]</a>
+                <a href="https://ifm.ai/blog/pan2/">[blog]</a>
             </li>
             <li class="li-publication">
-                <a href="https://aclanthology.org/2024.findings-emnlp.284/">In Defense of Structural Sparse Adapters for Concurrent LLM Serving</a><br>
-                <b>Junda Su</b>, Zirui Liu, Zeju Qiu, Weiyang Liu, Zhaozhuo Xu <br>
-                <b>Findings of EMNLP 2024</b>
+                <a href="https://arxiv.org/abs/2601.07568">d3LLM: Ultra-Fast Diffusion LLM using Pseudo-Trajectory Distillation</a><br>
+                Yu-Yang Qian, <b>Junda Su</b>, Lanxiang Hu, Peiyuan Zhang, Zhijie Deng, Peng Zhao, Hao Zhang<br>
+                <b>ICML 2026</b> |
+                <a href="https://arxiv.org/abs/2601.07568">[paper]</a>
+                <a href="https://github.com/hao-ai-lab/d3LLM">[code]</a>
+            </li>
+            <li class="li-publication">
+                <a href="https://arxiv.org/abs/2603.16843">Counterfactual Distillation: Internalizing Reflective Experience into LLM Agent</a><br>
+                Rui Ge, Yichao Fu, Yu-Yang Qian, <b>Junda Su</b>, Yiming Zhao, Hao Zhang<br>
+                <b>NeurIPS 2026</b> |
+                <a href="https://arxiv.org/abs/2603.16843">[paper]</a>
+                <a href="https://github.com/motigrez/Counterfactual-Distillation">[code]</a>
+            </li>
+            <li class="li-publication">
+                <a href="https://arxiv.org/abs/2410.06364v3">Sketch to Adapt: Fine-Tunable Sketches for Efficient LLM Adaptation</a><br>
+                Tianyi Zhang*, <b>Junda Su*</b>, Oscar Wu, Zhaozhuo Xu, Anshumali Shrivastava<br>
+                <b>ICML 2025</b> |
+                <a href="https://arxiv.org/abs/2410.06364v3">[paper]</a>
+                <a href="https://github.com/LeanModels/SketchTune">[code]</a>
+            </li>
+            <li class="li-publication">
+                <a href="https://openreview.net/pdf?id=FdQ458sbGu">In Defense of Structural Sparse Adapters for Concurrent LLM Serving</a><br>
+                <b>Junda Su</b>, Zirui Liu, Zeju Qiu, Weiyang Liu, Zhaozhuo Xu<br>
+                <b>Findings of EMNLP 2024</b> (ES-FOMO Workshop at ICML 2024) |
+                <a href="https://openreview.net/pdf?id=FdQ458sbGu">[paper]</a>
+                <a href="https://drive.google.com/drive/folders/1kZA0EYDe90BbBGEVNGuoWS-_ASEzWdhH">[poster]</a>
             </li>
             <li class="li-publication">
                 <a href="https://pubmed.ncbi.nlm.nih.gov/39416857/">
-                    Hierarchical Deep Learning for Autonomous Multilabel 
-                    Arrhythmia Detection and Classiﬁcation on <br>
-                    Real-world Wearable ECG Data
+                    Hierarchical Deep Learning for Autonomous Multi-label Arrhythmia Detection and Classification on Real-world Wearable ECG Data
                 </a><br>
-                 Guangyao Zheng, Sunghan Lee, Jeonghwan Koh, Khushbu Pahwa, 
-                 Haoran Li, Zicheng Xu, Haiming Sun, <b>Junda Su</b>, Sung Pil Cho, 
-                 Sung Il Im, In cheol Jeong, Vladimir Braverman <br>
-                 <b>Digital Health</b>
+                Guangyao Zheng, Sunghan Lee, Jeonghwan Koh, Khushbu Pahwa, Haoran Li, Zicheng Xu, Haiming Sun, <b>Junda Su</b>, Sung Pil Cho, Sung Il Im, In Cheol Jeong, Vladimir Braverman<br>
+                <b>Digital Health, 2024</b> |
+                <a href="https://pubmed.ncbi.nlm.nih.gov/39416857/">[paper]</a>
+            </li>
+        </ul>
+    </section>
+    <section id="sec-opensource">
+        <h2>
+            <a style="color: inherit; text-decoration: none; cursor: default;" name="OpenSource">Open Source</a>
+        </h2>
+        <ul id="list-opensource">
+            <li class="li-entry">
+                <b>vstack: Agentic Formal Verification for ML Systems</b> (Nov 2026 &ndash; Present) |
+                <a href="https://github.com/hao-ai-lab/vstack">[code]</a><br>
+                Open-source formal verification workflow for coding agents using TLA+ (TLC, Apalache, TLAPS) and Z3; applied across 12 vLLM subsystems and Slime (16 reproduced bugs in vLLM, 25 GPU-reproduced bugs in Slime, 23 verified fixes, 5 merged upstream into THUDM/slime).
+            </li>
+            <li class="li-entry">
+                <b>DreamVerse Harness: Local-First Video Agent Harness</b> &mdash; Tech Lead (Sep 2026 &ndash; Present) |
+                <a href="https://github.com/fastvideo-project/dreamverse-harness">[code]</a>
+                <a href="https://haoailab.com/blogs/dreamverse-harness/">[blog]</a><br>
+                Open-source local-first AI filmmaking agent for multi-shot video creation on user GPUs (RTX GPUs, DGX Spark, Apple Silicon) with a plugin-based workspace, shared edit history, and FastVideo / vLLM-Omni backends.
+            </li>
+            <li class="li-entry">
+                <b>FastVideo: Unified Inference &amp; Post-Training for Video Generation</b> &mdash; Core Contributor (Jan 2026 &ndash; Present) |
+                <a href="https://github.com/hao-ai-lab/FastVideo">[code]</a><br>
+                Added model support (LTX-2, LingBot-World-v2, LingBot-Video, MiniMax H3) and post-training pipelines (SFT, DiffusionNFT RL); accelerated MiniMax H3 VAE decoding by 2.29x on NVIDIA GB200 (18.8% lower end-to-end latency) with CUDA Graphs, FlashAttention-4, and MXFP8/NVFP4 quantization; contributed to 4-step DMD2 + VSA distillation for FastH3 v1.
+            </li>
+        </ul>
+    </section>
+    <section id="sec-experience">
+        <h2>
+            <a style="color: inherit; text-decoration: none; cursor: default;" name="Experience">Experience</a>
+        </h2>
+        <ul id="list-experience">
+            <li class="li-entry">
+                <b>Institute of Foundation Models (IFM), MBZUAI</b> &mdash; Research Intern (Sunnyvale, CA, 2026)<br>
+                Accelerated 29B PAN 2 video world model inference on NVIDIA B300 GPUs with FP8/MXFP8 FFN GEMMs via torch.compile (up to 15.4% lower end-to-end latency, 36.6% lower FFN time); scaled and optimized the three-stage vLLM video captioning pipeline across 1,000+ GPUs for 500M+ clips (6.4x throughput increase, failure rates reduced from 40% to 0.05%).
+            </li>
+            <li class="li-entry">
+                <b>Tokio Marine HCC</b> &mdash; Technology Advancement Program Intern (Houston, TX, May 2023 &ndash; Aug 2023)<br>
+                Built RESTful quote submission and retrieval APIs backed by AWS API Gateway, MongoDB, and PostgreSQL.
             </li>
         </ul>
     </section>
@@ -115,26 +191,30 @@
         </h2>
         <ul id="list-teachings">
             <li class="li-teaching">
-                COMP 318 - Concurrent Program Design - Fall 2024 <br>
+                CSE 291 - Machine Learning Systems - Spring 2026 (UC San Diego)<br>
                 Teaching Assistant
             </li>
             <li class="li-teaching">
-                COMP 321 - Introduction to Computer Systems - Spring 2024 <br>
+                COMP 318 - Concurrent Program Design - Fall 2024 (Rice University)<br>
+                Teaching Assistant
+            </li>
+            <li class="li-teaching">
+                COMP 321 - Introduction to Computer Systems - Spring 2024 (Rice University)<br>
                 Teaching Assistant | <a href="https://www.clear.rice.edu/comp321/">[Course Website]</a>
             </li>
             <li class="li-teaching">
-                COMP 382 - Reasoning About Algorithms - Fall 2023 <br>
+                COMP 382 - Reasoning About Algorithms - Fall 2023 (Rice University)<br>
                 Teaching Assistant
             </li>
             <li class="li-teaching">
-                COMP 182 - Algorithm Thinking - Spring 2023<br>
+                COMP 182 - Algorithmic Thinking - Spring 2023 (Rice University)<br>
                 Teaching Assistant
             </li>
         </ul>
     </section>
 
-    <p style="font-size:0.8em"; id="last-updated">
-        Last Updated: Sept, 2025
+    <p style="font-size:0.8em;" id="last-updated">
+        Last Updated: Dec, 2026
     </p>
     <!-- <section id="sec-posts"> -->
     <!--     <h2> -->
