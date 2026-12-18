@@ -162,34 +162,21 @@
         <h2>
             <a style="color: inherit; text-decoration: none; cursor: default;" name="OpenSource">Open Source</a>
         </h2>
-        <div class="os-entry">
-            <b>vstack: Agentic Formal Verification for ML Systems</b> (Nov 2026 &ndash; Present) |
-            <a href="https://github.com/hao-ai-lab/vstack">[code]</a>
-            <ul>
-                <li>Built an open-source formal verification workflow for coding agents using TLA+ (TLC, Apalache, TLAPS) and Z3 with staged specification, modeling, trace-to-code validation, and adversarial spec/proof review.</li>
-                <li>Applied vstack to LLM serving and RL training frameworks (vLLM, SGLang, and Slime), verifying 20 concurrency-critical components across 12 vLLM subsystems, from KV cache and request lifecycle to CUDA graphs and disaggregated serving.</li>
-                <li>Found 16 reproduced bugs in vLLM and 25 GPU-reproduced bugs in Slime, with 23 verified fixes and 5 merged upstream into THUDM/slime.</li>
-            </ul>
-        </div>
-        <div class="os-entry">
-            <b>DreamVerse Harness: Local-First Video Agent Harness</b> &mdash; Tech Lead (Sep 2026 &ndash; Present) |
-            <a href="https://github.com/fastvideo-project/dreamverse-harness">[code]</a>
-            <a href="https://haoailab.com/blogs/dreamverse-harness/">[blog]</a>
-            <ul>
-                <li>Led the development and launch of DreamVerse Harness, an open-source local-first AI filmmaking agent that turns a text prompt into multi-shot videos on user GPUs.</li>
-                <li>Designed a plugin-based workspace where users and agents co-edit stories, characters, shots, and multi-track timelines with shared edit history, branching drafts, and reusable agent skills.</li>
-                <li>Integrated local video, image, and speech generation backends (FastVideo and vLLM-Omni) with 2K upscaling and hardware-aware model selection across NVIDIA RTX GPUs, DGX Spark, and Apple Silicon.</li>
-            </ul>
-        </div>
-        <div class="os-entry">
-            <b>FastVideo: Unified Inference &amp; Post-Training for Video Generation</b> &mdash; Core Contributor (Jan 2026 &ndash; Present) |
-            <a href="https://github.com/hao-ai-lab/FastVideo">[code]</a>
-            <ul>
-                <li>Contributed to FastVideo, a unified inference and post-training framework for accelerated video generation; added model support for LTX-2, LingBot-World-v2, LingBot-Video, and MiniMax H3, and built post-training pipelines including SFT and DiffusionNFT RL.</li>
-                <li>Accelerated MiniMax H3 video VAE decoding on NVIDIA GB200 with CUDA Graphs and FlashAttention-4, achieving a 2.29x VAE speedup (6.36 s to 2.78 s) and 18.8% lower end-to-end 5s 768p generation latency (20.61 s to 16.74 s), alongside MXFP8 and NVFP4 quantization support.</li>
-                <li>Contributed to 4-step DMD2 and Video Sparse Attention (VSA) distillation for MiniMax H3 on 16 NVIDIA GB200 GPUs (29.2% MFU, 11.7 PFLOP/s sustained) for the FastH3 v1 open-weight release, and added FastH3 support into Dreamverse.</li>
-            </ul>
-        </div>
+        <ul id="list-opensource">
+            <li class="li-entry">
+                vstack: Agentic Formal Verification for ML Systems |
+                <a href="https://github.com/hao-ai-lab/vstack">[code]</a>
+            </li>
+            <li class="li-entry">
+                DreamVerse Harness: Local-First Video Agent Harness |
+                <a href="https://github.com/fastvideo-project/dreamverse-harness">[code]</a>
+                <a href="https://haoailab.com/blogs/dreamverse-harness/">[blog]</a>
+            </li>
+            <li class="li-entry">
+                FastVideo: Unified Inference &amp; Post-Training for Video Generation |
+                <a href="https://github.com/hao-ai-lab/FastVideo">[code]</a>
+            </li>
+        </ul>
     </section>
     <section id="sec-teaching">
         <h2>
